@@ -84,6 +84,7 @@ a{color:inherit}.wrap{max-width:1280px;margin:0 auto}
 @keyframes blink{50%{opacity:.35}}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000d 0%,#0009 34%,transparent 62%),repeating-linear-gradient(0deg,#0000 0 3px,#00000022 3px 4px)}
 
+.stage[data-k="gilgo"]::after{background:linear-gradient(90deg,#000 0%,#000a 26%,transparent 36%)}
 .info{position:absolute;left:0;bottom:0;z-index:2;padding:clamp(20px,3.2vw,44px);max-width:min(560px,60%)}
 .info .ttl{font-size:clamp(20px,3vw,36px);color:#fff;text-shadow:3px 3px 0 var(--red2);margin-bottom:12px;line-height:1.2}
 .info .tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:#e8173f26;border:1px solid #e8173f66;border-radius:999px;padding:3px 12px;margin-bottom:12px}
@@ -120,6 +121,7 @@ a{color:inherit}.wrap{max-width:1280px;margin:0 auto}
   .stage .layers{position:relative;aspect-ratio:16/10}
   .stage::after{inset:0 0 auto;aspect-ratio:16/10;height:auto;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000022 3px 4px)}
   .info{position:relative;max-width:none;padding:20px;background:var(--s1)}
+  .stage[data-k="gilgo"]::after{display:none}
   .hints{display:none}
   .greet span{display:none}
 }
@@ -330,7 +332,7 @@ footer img{height:40px;mix-blend-mode:screen}
     tiles.forEach((t, j) => t.setAttribute('aria-selected', j === i));
     shelf.setAttribute('aria-activedescendant', 't-' + it.k);
     document.querySelectorAll('.layer').forEach(l => l.classList.toggle('on', l.dataset.k === it.k));
-    home.style.setProperty('--glow', it.glow); stage.style.setProperty('--acc', it.acc);
+    stage.dataset.k = it.k; home.style.setProperty('--glow', it.glow); stage.style.setProperty('--acc', it.acc);
     info.innerHTML = `<div class="ttl px">${esc(it.title)}</div><span class="tag">${esc(it.tag)}</span><p>${esc(it.text)}</p><div class="acts">${it.acts.map((a, n) =>
       a.next ? `<button class="btn${a.ghost ? ' ghost' : ''}" data-next><span class="key">${a.key}</span>${esc(a.label)}</button>`
              : `<a class="btn${a.ghost ? ' ghost' : ''}" href="${a.href}"${a.ext ? ' target="_blank" rel="noopener"' : ''}>${a.key ? `<span class="key">${a.key}</span>` : ''}${esc(a.label)}</a>`).join('')}</div>`;
